@@ -1,3 +1,4 @@
+import { IS_2027_OR_LATER } from '@app/components/filters/date-presets/constants';
 import { useCanEdit } from '@app/hooks/use-can-edit';
 import { useSaksdata } from '@app/hooks/use-saksdata';
 import { useValidationError } from '@app/hooks/use-validation-error';
@@ -18,7 +19,7 @@ export const Sakstype = () => {
   const canEdit = useCanEdit();
   const validationError = useValidationError('sakstypeId');
 
-  if (typeof saksdata === 'undefined') {
+  if (typeof saksdata === 'undefined' || IS_2027_OR_LATER) {
     return null;
   }
 
