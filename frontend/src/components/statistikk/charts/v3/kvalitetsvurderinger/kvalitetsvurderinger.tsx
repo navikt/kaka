@@ -25,6 +25,7 @@ import { getMangelfullDetailsDatasets } from '@app/components/statistikk/charts/
 import { KvalitetsvurderingModal } from '@app/components/statistikk/charts/v3/kvalitetsvurderinger/help-text-modal';
 import type { DataSetV3 } from '@app/components/statistikk/charts/v3/kvalitetsvurderinger/types';
 import { getColorFromTheme } from '@app/components/statistikk/colors/get-color';
+import { getHasKvalitetsvurderingFilter } from '@app/components/statistikk/filters/relevant';
 import { useCanShowKvalitetsvurderingStats } from '@app/components/statistikk/hooks/use-can-show-kvalitetsvurdering-stats';
 import type { KvalitetsvurderingV3HjemlerList } from '@app/components/statistikk/types/v3/kvalitetsvurdering';
 import {
@@ -51,6 +52,7 @@ import {
   LOVEN_ER_TOLKET_ELLER_ANVENDT_FEIL_REASONS,
   SÆRREGELVERKET_TEXTS as SR_TEXTS,
 } from '@app/components/statistikk/types/v3/særregelverket';
+import { KvalitetsvurderingVersion } from '@app/types/saksdata';
 import { SakstypeEnum } from '@app/types/sakstype';
 import { Heading, HelpText, HGrid, HStack, VStack } from '@navikt/ds-react';
 import { useMemo } from 'react';
@@ -65,11 +67,17 @@ interface Props {
   datasets: DataSetV3[];
 }
 
-export const KvalitetsvurderingerV3 = ({ datasets }: Props) => {
+export const KvalitetsvurderingerV3 = ({ datasets: unfilteredDatasets }: Props) => {
   const theme = useAppTheme();
   const types = useSakstypeFilter();
   const [datasetIndexString, setDatasetIndex] = useQueryParam(QueryParams.DATASET_INDEX, '0');
   const canShow = useCanShowKvalitetsvurderingStats();
+
+  const datasets = useMemo(() => {
+    const filter = getHasKvalitetsvurderingFilter(KvalitetsvurderingVersion.V3);
+
+    return unfilteredDatasets.map((dataset) => ({ ...dataset, data: dataset.data.filter(filter) }));
+  }, [unfilteredDatasets]);
 
   const mangellfullDetailsDatasets = useMemo(
     () => getMangelfullDetailsDatasets(datasets, types, 'avvik', theme),

@@ -1,5 +1,5 @@
 import { KvalitetsvurderingVersion } from '@app/types/saksdata';
-import { RELEVANT_SAKSTYPER } from '@app/types/sakstype';
+import { RELEVANT_SAKSTYPER, SakstypeEnum } from '@app/types/sakstype';
 import type { ISaksdata } from '@app/types/statistics/common';
 import { UtfallEnum } from '@app/types/utfall';
 
@@ -22,4 +22,21 @@ export const filterIrrelevant = <T extends ISaksdata>(stats: T[], version: Kvali
   const utfall = getIrrelevantUtfall(version);
 
   return stats.filter(({ utfallId, sakstypeId }) => isRelevantSakstype(sakstypeId) && !utfall.includes(utfallId));
+};
+
+const isKvalitetsvurderingSakstype = (sakstypeId: SakstypeEnum, year: number): boolean =>
+  sakstypeId === SakstypeEnum.KLAGE || (sakstypeId === SakstypeEnum.ANKE && year < 2027);
+
+const hasKvalitetsvurderingSakstype = ({
+  sakstypeId,
+  avsluttetAvSaksbehandler,
+}: Pick<ISaksdata, 'sakstypeId' | 'avsluttetAvSaksbehandler'>): boolean =>
+  avsluttetAvSaksbehandler !== null && isKvalitetsvurderingSakstype(sakstypeId, avsluttetAvSaksbehandler.year);
+
+export const getHasKvalitetsvurderingFilter = <T extends ISaksdata>(
+  version: KvalitetsvurderingVersion,
+): ((stats: T) => boolean) => {
+  const utfall = getIrrelevantUtfall(version);
+
+  return (stats: T) => hasKvalitetsvurderingSakstype(stats) && !utfall.includes(stats.utfallId);
 };

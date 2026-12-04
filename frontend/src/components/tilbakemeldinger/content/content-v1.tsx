@@ -37,8 +37,8 @@ export const ContentV1 = ({ mine, rest, statsIsLoading, saksdata, saksdataIsLoad
 
       <FullWidthStickyContainer>
         <StatsContainer>
-          <Finished stats={mine} version={KvalitetsvurderingVersion.V1} />
-          <TotalProcessed length={relevantMine.length} version={KvalitetsvurderingVersion.V1} />
+          <Finished stats={mine} />
+          <TotalProcessed stats={mine} version={KvalitetsvurderingVersion.V1} />
           <Omgjort version={KvalitetsvurderingVersion.V1} stats={relevantMine} label="Omgjort av vår enhet" />
         </StatsContainer>
       </FullWidthStickyContainer>

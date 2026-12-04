@@ -42,8 +42,8 @@ export const ContentV1 = ({ mine, rest, isLoading }: Props) => {
       <LoadingOverlay isLoading={isLoading} />
       <FullWidthStickyContainer>
         <StatsContainer>
-          <Finished stats={mine} version={KvalitetsvurderingVersion.V1} />
-          <TotalProcessed length={relevantMine.length} version={KvalitetsvurderingVersion.V1} />
+          <Finished stats={mine} />
+          <TotalProcessed stats={mine} version={KvalitetsvurderingVersion.V1} />
           <Omgjort version={KvalitetsvurderingVersion.V1} stats={relevantMine} label="Omgjort av meg" />
           <Gjennomsnittstid stats={relevantMine} />
           <Processed weeks={12} stats={relevantMine} />

@@ -34,8 +34,8 @@ export const ContentV1 = ({ stats, isLoading }: Props) => {
 
       <FullWidthStickyContainer>
         <StatsContainer>
-          <Finished stats={stats} version={KvalitetsvurderingVersion.V1} />
-          <TotalProcessed length={relevantStats.length} version={KvalitetsvurderingVersion.V1} />
+          <Finished stats={stats} />
+          <TotalProcessed stats={stats} version={KvalitetsvurderingVersion.V1} />
           <Omgjort version={KvalitetsvurderingVersion.V1} stats={relevantStats} label="Omgjort av klageinstansen" />
           <Gjennomsnittstid stats={relevantStats} />
           <Processed weeks={12} stats={relevantStats} />
