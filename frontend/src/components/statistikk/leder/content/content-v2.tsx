@@ -88,7 +88,7 @@ export const ContentV2 = ({ myEnhet, otherEnheter, isLoading, saksbehandlere }: 
       <FullWidthStickyContainer>
         <StatsContainer>
           <Finished stats={myEnhet} version={KvalitetsvurderingVersion.V2} />
-          <TotalProcessed length={relevantMyEnhet.length} version={KvalitetsvurderingVersion.V2} />
+          <TotalProcessed stats={myEnhet} version={KvalitetsvurderingVersion.V2} />
           <Omgjort version={KvalitetsvurderingVersion.V2} stats={relevantMyEnhet} label="Omgjort av vår enhet" />
           <Gjennomsnittstid stats={relevantMyEnhet} />
           <Processed weeks={12} stats={relevantMyEnhet} />
