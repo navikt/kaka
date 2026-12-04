@@ -56,7 +56,7 @@ const getTotalMangelfullDatasets = (stats: MainReasonV3Dataset[], theme: AppThem
 
   const calculatedData = sortedBars.map(({ data, label, color, field }) => {
     const count = data.filter((stat) => stat[field] === Radiovalg.MANGELFULLT).length;
-    const percent = count / data.length;
+    const percent = data.length === 0 ? 0 : count / data.length;
 
     return { label, count, percent, color, length: data.length };
   });
