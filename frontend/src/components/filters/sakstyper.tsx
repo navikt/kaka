@@ -1,3 +1,4 @@
+import { sortSakstype } from '@app/domain/sort-sakstype';
 import { useSakstyper } from '@app/hooks/use-kodeverk-value';
 import { RELEVANT_SAKSTYPER } from '@app/types/sakstype';
 import { Skeleton } from '@navikt/ds-react';
@@ -11,7 +12,7 @@ interface SakstypeFilterProps {
 export const SakstypeFilter = ({ selected, setSelected }: SakstypeFilterProps) => {
   const { data: kodeverk = [], isSuccess } = useSakstyper();
 
-  const filters = RELEVANT_SAKSTYPER.map((sakstype) => {
+  const filters = RELEVANT_SAKSTYPER.toSorted(sortSakstype).map((sakstype) => {
     if (isSuccess) {
       const label = kodeverk.find(({ id }) => id === sakstype)?.navn ?? sakstype;
 

@@ -1,5 +1,6 @@
 import { StaticDataContext } from '@app/components/app/static-data-context';
 import { YTELSESGRUPPE_OPTIONS } from '@app/components/statistikk/types';
+import { sortSakstype } from '@app/domain/sort-sakstype';
 import { useSakstyper } from '@app/hooks/use-kodeverk-value';
 import {
   useEnheter,
@@ -67,7 +68,7 @@ export const SakstyperPills = ({ setFilter }: Props) => {
   const c = 'sakstyper';
   const { TYPES } = QueryParams;
 
-  const pills = selected.map((id) => {
+  const pills = selected.toSorted(sortSakstype).map((id) => {
     const name = sakstyper.find((y) => y.id === id)?.navn ?? id;
 
     return <Pill key={id} id={id} queryKey={TYPES} setFilter={setFilter} name={name} values={selected} category={c} />;

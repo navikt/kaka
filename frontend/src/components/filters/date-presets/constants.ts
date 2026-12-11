@@ -1,3 +1,4 @@
+import { ENVIRONMENT } from '@app/environment';
 import { endOfMonth, endOfYear, format, isBefore, startOfMonth, startOfYear, subMonths, subYears } from 'date-fns';
 
 // Formats
@@ -55,4 +56,4 @@ export const IS_BEFORE_2026 = isBefore(NOW, JAN_1_2026);
 export const IS_BEFORE_2027 = isBefore(NOW, new Date('2027-01-01'));
 export const IS_BEFORE_SEPTEMBER_2026 = isBefore(NOW, new Date('2026-09-01'));
 export const IS_BEFORE_MAY_2026 = isBefore(NOW, new Date('2026-05-01'));
-export const IS_2027_OR_LATER = NOW.getFullYear() >= 2027;
+export const IS_2027_OR_LATER = !ENVIRONMENT.isProduction || NOW.getFullYear() >= 2027;

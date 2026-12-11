@@ -1,5 +1,6 @@
 import { useSakstypeFilter } from '@app/components/filters/hooks/use-query-filter';
 import { InfoBox } from '@app/components/info-box/info-box';
+import { sortSakstype } from '@app/domain/sort-sakstype';
 import { useSakstyper } from '@app/hooks/use-kodeverk-value';
 import { SakstypeEnum } from '@app/types/sakstype';
 
@@ -28,8 +29,8 @@ export const TypeWarning = () => {
     return null;
   }
 
-  const kvalitetsvurderingNames = hasKvalitetsvurdering.map(sakstypeToName).join(' og ');
-  const noKvalitetsvurderingNames = noKvalitetsvurdering.map(sakstypeToName).join(' og ');
+  const kvalitetsvurderingNames = hasKvalitetsvurdering.toSorted(sortSakstype).map(sakstypeToName).join(' og ');
+  const noKvalitetsvurderingNames = noKvalitetsvurdering.toSorted(sortSakstype).map(sakstypeToName).join(' og ');
 
   return (
     <InfoBox variant="warning">
