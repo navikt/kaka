@@ -1,8 +1,10 @@
 import { getHasKvalitetsvurderingFilter } from '@app/components/statistikk/filters/relevant';
 import { useFilteredFor2027OrLater } from '@app/components/statistikk/hooks/use-is-2027-or-later';
+import { UtfallTag } from '@app/components/utfall-tag/utfall-tag';
 import { KvalitetsvurderingVersion } from '@app/types/saksdata';
 import type { ISaksdata } from '@app/types/statistics/common';
-import { HelpText, Tag } from '@navikt/ds-react';
+import { UtfallEnum } from '@app/types/utfall';
+import { HelpText } from '@navikt/ds-react';
 import { type JSX, useMemo } from 'react';
 import { cleanNumberDisplay } from './formatting';
 import { HelpTextContent, KeyContent, KeyLabelWithHelpText, KeyNumber } from './styled-components';
@@ -41,31 +43,25 @@ const getText = (version: KvalitetsvurderingVersion, is2027OrLater: boolean): JS
   }
 };
 
-const UtfallTag = ({ children }: { children: string }) => (
-  <Tag data-color="meta-purple" variant="outline">
-    {children}
-  </Tag>
-);
-
 const TEXT_V1_V2 = (
   <>
     Kvalitetsvurderte saker inkluderer kun saker som er kvalitetsvurdert. Sakene inkluderer ikke saker med utfall{' '}
-    <UtfallTag>Henlagt</UtfallTag>, <UtfallTag>Trukket</UtfallTag>, <UtfallTag>Retur</UtfallTag> eller{' '}
-    <UtfallTag>Ugunst (ugyldig)</UtfallTag>.
+    <UtfallTag utfall={UtfallEnum.HENLAGT} />, <UtfallTag utfall={UtfallEnum.TRUKKET} />,{' '}
+    <UtfallTag utfall={UtfallEnum.RETUR} /> eller <UtfallTag utfall={UtfallEnum.UGUNST} />.
   </>
 );
 
 const TEXT_V3 = (
   <>
     Kvalitetsvurderte saker inkluderer kun saker som er kvalitetsvurdert. Sakene inkluderer ikke saker med utfall{' '}
-    <UtfallTag>Henlagt</UtfallTag>, <UtfallTag>Trukket</UtfallTag> eller <UtfallTag>Retur</UtfallTag>.
+    <UtfallTag utfall={UtfallEnum.HENLAGT} />, <UtfallTag utfall={UtfallEnum.TRUKKET} /> eller{' '}
+    <UtfallTag utfall={UtfallEnum.RETUR} />.
   </>
 );
 
 const TEXT_V3_2027_OR_LATER = (
   <>
-    Kun klager som er kvalitetsvurdert inngår. Klager med utfall <UtfallTag>Henlagt</UtfallTag>,{' '}
-    <UtfallTag>Trukket</UtfallTag> eller <UtfallTag>Retur</UtfallTag>
-    er ikke inkludert.
+    Kun klager som er kvalitetsvurdert inngår. Klager med utfall <UtfallTag utfall={UtfallEnum.HENLAGT} />,{' '}
+    <UtfallTag utfall={UtfallEnum.TRUKKET} /> eller <UtfallTag utfall={UtfallEnum.RETUR} /> er ikke inkludert.
   </>
 );
