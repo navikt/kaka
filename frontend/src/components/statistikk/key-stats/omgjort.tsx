@@ -4,7 +4,7 @@ import { toPercent } from '@app/domain/number';
 import { KvalitetsvurderingVersion } from '@app/types/saksdata';
 import type { UtfallEnum } from '@app/types/utfall';
 import { HelpText } from '@navikt/ds-react';
-import { useMemo } from 'react';
+import { type JSX, useMemo } from 'react';
 import { HelpTextContent, KeyContent, KeyLabelWithHelpText, RedKeyNumber } from './styled-components';
 
 interface Stat {
@@ -38,7 +38,7 @@ export const Omgjort = ({ stats, label, version }: Props) => {
   );
 };
 
-const getHelpText = (version: KvalitetsvurderingVersion): string => {
+const getHelpText = (version: KvalitetsvurderingVersion): JSX.Element => {
   switch (version) {
     case KvalitetsvurderingVersion.V1:
     case KvalitetsvurderingVersion.V2:

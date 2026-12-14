@@ -52,8 +52,10 @@ import {
   LOVEN_ER_TOLKET_ELLER_ANVENDT_FEIL_REASONS,
   SÆRREGELVERKET_TEXTS as SR_TEXTS,
 } from '@app/components/statistikk/types/v3/særregelverket';
+import { UtfallTag } from '@app/components/utfall-tag/utfall-tag';
 import { KvalitetsvurderingVersion } from '@app/types/saksdata';
 import { SakstypeEnum } from '@app/types/sakstype';
+import { UtfallEnum } from '@app/types/utfall';
 import { Heading, HelpText, HGrid, HStack, VStack } from '@navikt/ds-react';
 import { useMemo } from 'react';
 import { QueryParams } from '../../../../filters/filter-query-params';
@@ -104,9 +106,10 @@ export const KvalitetsvurderingerV3 = ({ datasets: unfilteredDatasets }: Props) 
         <HStack align="center" justify="center" gap="space-8">
           <Heading size="large">Kvalitetsvurderinger</Heading>
           <HelpText>
-            Ved utregningen av hvor mange prosent av sakene som har mangler ved kvaliteten, er ikke saker med utfallene
-            «henlagt», «retur» eller «trukket» med i grunnlaget. Klageinstansen gjør ikke kvalitetsvurderinger i saker
-            med disse utfallene.
+            Ved utregningen av hvor mange prosent av sakene som har mangler ved kvaliteten, er ikke saker med utfallene{' '}
+            <UtfallTag utfall={UtfallEnum.HENLAGT} />, <UtfallTag utfall={UtfallEnum.RETUR} /> eller{' '}
+            <UtfallTag utfall={UtfallEnum.TRUKKET} /> med i grunnlaget. Klageinstansen gjør ikke kvalitetsvurderinger i
+            saker med disse utfallene.
           </HelpText>
         </HStack>
         <KvalitetsvurderingModal />

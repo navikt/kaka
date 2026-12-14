@@ -5,7 +5,7 @@ interface Props {
 }
 
 interface CardTitleWithExplainerProps extends Props, Pick<HelpTextProps, 'placement'> {
-  helpText: string;
+  helpText: React.ReactNode;
 }
 
 export const CardTitleWithExplainer = ({ children, helpText, placement }: CardTitleWithExplainerProps) => (

@@ -28,6 +28,8 @@ import {
   type StatisticsVedtaketHjemlerListBoolean,
   VEDTAKET_TEXTS,
 } from '@app/components/statistikk/types/vedtaket';
+import { UtfallTag } from '@app/components/utfall-tag/utfall-tag';
+import { UtfallEnum } from '@app/types/utfall';
 import { Heading, HGrid, Tag, VStack } from '@navikt/ds-react';
 import { useMemo } from 'react';
 import { QueryParams } from '../../../../filters/filter-query-params';
@@ -104,7 +106,16 @@ export const KvalitetsvurderingerV2 = ({ datasets }: Props) => {
 
   return (
     <Card className="flex flex-col gap-8" colSpan={2}>
-      <CardTitleWithExplainer helpText="Ved utregningen av hvor mange prosent av sakene som har mangler ved kvaliteten, er ikke saker med utfallene «henlagt», «retur», «trukket» eller «ugunst (ugyldig)» med i grunnlaget. Klageinstansen gjør ikke kvalitetsvurderinger i saker med disse utfallene.">
+      <CardTitleWithExplainer
+        helpText={
+          <>
+            Ved utregningen av hvor mange prosent av sakene som har mangler ved kvaliteten, er ikke saker med utfallene{' '}
+            <UtfallTag utfall={UtfallEnum.HENLAGT} />, <UtfallTag utfall={UtfallEnum.RETUR} />,{' '}
+            <UtfallTag utfall={UtfallEnum.TRUKKET} /> eller <UtfallTag utfall={UtfallEnum.UGUNST} /> med i grunnlaget.
+            Klageinstansen gjør ikke kvalitetsvurderinger i saker med disse utfallene.
+          </>
+        }
+      >
         Kvalitetsvurderinger
       </CardTitleWithExplainer>
 
