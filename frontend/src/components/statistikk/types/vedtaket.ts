@@ -86,9 +86,7 @@ export const IKKE_KONKRET_BEGRUNNELSE_TEXTS = {
 };
 
 export type StatisticsVedtaketHjemlerList =
-  | VedtaketSaksdatahjemlerList
-  | VedtaketAllregistreringshjemlerList
-  | LegacyVedtaketHjemlerList;
+  VedtaketSaksdatahjemlerList | VedtaketAllregistreringshjemlerList | LegacyVedtaketHjemlerList;
 
 export type StatisticsVedtaketHjemlerListBoolean = VedtaketHjemlerListBoolean | LegacyVedtaketBoolean;
 
