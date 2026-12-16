@@ -15,10 +15,7 @@ interface BaseParams {
 }
 
 export type GroupErrorField =
-  | KlageforberedelsenErrorFields
-  | UtredningenErrorFields
-  | VedtaketErrorFields
-  | BrukAvRaadgivendeOverlegeErrorFields;
+  KlageforberedelsenErrorFields | UtredningenErrorFields | VedtaketErrorFields | BrukAvRaadgivendeOverlegeErrorFields;
 
 export interface CheckboxParams extends BaseParams {
   field: keyof IKvalitetsvurderingBooleans;

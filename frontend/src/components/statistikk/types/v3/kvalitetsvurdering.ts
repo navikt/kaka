@@ -81,9 +81,7 @@ export const MAIN_REASON_IDS: readonly MainReason[] = Object.freeze([
 ]);
 
 export type KvalitetsvurderingV3HjemlerList =
-  | SærregelverketHjemlerFromYtelseList
-  | SærregelverketSaksdataHjemlerList
-  | BegrunnelsespliktenSaksdataHjemlerLists;
+  SærregelverketHjemlerFromYtelseList | SærregelverketSaksdataHjemlerList | BegrunnelsespliktenSaksdataHjemlerLists;
 
 export const getKvalitetsvurderingV3Texts = (sakstypeIds: SakstypeEnum[]) =>
   sakstypeIds.length === 1 && sakstypeIds[0] === SakstypeEnum.ANKE

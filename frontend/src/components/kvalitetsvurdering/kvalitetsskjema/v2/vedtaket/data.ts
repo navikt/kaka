@@ -40,10 +40,7 @@ export enum LegacyVedtaketHjemlerList {
 }
 
 type Fields =
-  | VedtaketBoolean
-  | VedtaketHjemlerListBoolean
-  | VedtaketSaksdatahjemlerList
-  | VedtaketAllregistreringshjemlerList;
+  VedtaketBoolean | VedtaketHjemlerListBoolean | VedtaketSaksdatahjemlerList | VedtaketAllregistreringshjemlerList;
 type LegacyFields = LegacyVedtaketBoolean | LegacyVedtaketHjemlerList;
 
 const FIELDS = Object.values({
