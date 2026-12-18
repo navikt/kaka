@@ -1,5 +1,15 @@
 import { ENVIRONMENT } from '@app/environment';
-import { endOfMonth, endOfYear, format, isBefore, startOfMonth, startOfYear, subMonths, subYears } from 'date-fns';
+import {
+  endOfMonth,
+  endOfYear,
+  format,
+  isBefore,
+  startOfMonth,
+  startOfYear,
+  subDays,
+  subMonths,
+  subYears,
+} from 'date-fns';
 
 // Formats
 export const FORMAT = 'yyyy-MM-dd';
@@ -57,3 +67,8 @@ export const IS_BEFORE_2027 = isBefore(NOW, new Date('2027-01-01'));
 export const IS_BEFORE_SEPTEMBER_2026 = isBefore(NOW, new Date('2026-09-01'));
 export const IS_BEFORE_MAY_2026 = isBefore(NOW, new Date('2026-05-01'));
 export const IS_2027_OR_LATER = !ENVIRONMENT.isProduction || NOW.getFullYear() >= 2027;
+
+// https://nav-it.slack.com/archives/G01CTUC8LSU/p1670942880406489?thread_ts=1670942111.313009&cid=G01CTUC8LSU
+export const ALMOST_ONE_YEAR_AGO = subDays(NOW, 360);
+export const TWO_YEARS_AGO = subYears(NOW, 2);
+export const FIVE_YEARS_AGO = subYears(NOW, 5);
