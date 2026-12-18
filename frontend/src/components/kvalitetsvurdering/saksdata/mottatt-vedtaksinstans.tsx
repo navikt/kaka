@@ -1,3 +1,9 @@
+import {
+  ALMOST_ONE_YEAR_AGO,
+  CENTURY_NUMBER,
+  FIVE_YEARS_AGO,
+  TWO_YEARS_AGO,
+} from '@app/components/filters/date-presets/constants';
 import { useCanEdit } from '@app/hooks/use-can-edit';
 import { useSaksdata } from '@app/hooks/use-saksdata';
 import { useSaksdataId } from '@app/hooks/use-saksdata-id';
@@ -5,9 +11,8 @@ import { useValidationError } from '@app/hooks/use-validation-error';
 import { useSetMottattVedtaksinstansMutation } from '@app/redux-api/saksdata';
 import { SakstypeEnum } from '@app/types/sakstype';
 import { HelpText, HStack } from '@navikt/ds-react';
-import { parse, subDays } from 'date-fns';
+import { parse } from 'date-fns';
 import { DatepickerWithValidation } from '../../date-picker/date-picker';
-import { CENTURY_NUMBER } from '../../filters/date-presets/constants';
 
 export const MottattVedtaksinstans = () => {
   const id = useSaksdataId();
@@ -38,11 +43,13 @@ export const MottattVedtaksinstans = () => {
       onChange={(mottattVedtaksinstans) => setMottattVedtaksinstans({ id, mottattVedtaksinstans })}
       value={saksdata.mottattVedtaksinstans}
       toDate={toDate}
+      fromDate={FIVE_YEARS_AGO}
       error={validationError}
       id="mottattVedtaksinstans"
       size="medium"
       centuryThreshold={CENTURY_NUMBER}
-      warningThreshhold={subDays(new Date(), 360)}
+      warningThreshold={ALMOST_ONE_YEAR_AGO}
+      dangerThreshold={TWO_YEARS_AGO}
     />
   );
 };
